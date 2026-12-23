@@ -1,11 +1,11 @@
 # Placeholder Passenger Webapp Dockerfile
-FROM node:18-alpine AS build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
 COPY passenger-webapp/package.json passenger-webapp/package-lock.json ./
 
-RUN npm ci --legacy-peer-deps
+RUN npm ci
 
 COPY passenger-webapp/ ./
 

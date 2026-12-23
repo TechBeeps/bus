@@ -1,5 +1,5 @@
 # Production Dockerfile for Admin Dashboard
-FROM node:18-alpine AS build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ ENV REACT_APP_API_URL=$REACT_APP_API_URL
 COPY admin-dashboard/package.json admin-dashboard/package-lock.json* ./
 
 # Install dependencies
-RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+RUN npm ci || npm install
 
 # Copy application source code
 COPY admin-dashboard/ ./
